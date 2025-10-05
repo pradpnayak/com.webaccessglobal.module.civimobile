@@ -7,22 +7,9 @@ use CRM_Civimobile_ExtensionUtil as E;
 
 require_once 'code/civimobile.php';
 function civimobile_civicrm_config( &$config ) {
-  $tabRoot = dirname( __FILE__ ) . DIRECTORY_SEPARATOR;
-  // fix php include path
-  $include_path = $tabRoot .'code'. PATH_SEPARATOR . get_include_path( );
-  set_include_path( $include_path );
-
-  $template =& CRM_Core_Smarty::singleton();
-
-  $extRoot = dirname( __FILE__ ) . DIRECTORY_SEPARATOR;
-  $extDir = $extRoot . 'templates';
-
-  if ( is_array( $template->template_dir ) ) {
-      array_unshift( $template->template_dir, $extDir );
-  } else {
-      $template->template_dir = array( $extDir, $template->template_dir );
-  }
+  _civimobile_civix_civicrm_config($config);
 }
+
 
 function civimobile_civicrm_xmlMenu( &$files ) {
   $files[] = dirname(__FILE__)."/civimobile.xml";
